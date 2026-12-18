@@ -1,6 +1,6 @@
 # rp2350b-esp32c5-bsp
 
-[![GitHub Actions workflow](https://img.shields.io/badge/GitHub_Actions-BSP_CI-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![BSP CI](https://github.com/Lazy-Xi/rp2350b-esp32c5-bsp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Lazy-Xi/rp2350b-esp32c5-bsp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-347D39)](LICENSE)
 [![Scoop bucket](https://img.shields.io/badge/Scoop-lazyxi-4575B4)](https://github.com/Lazy-Xi/scoop-bucket)
 [![Pico SDK 2.2.0](https://img.shields.io/badge/Pico_SDK-2.2.0-A22846)](https://github.com/Lazy-Xi/scoop-bucket/blob/main/bucket/pico-sdk.json)
@@ -170,7 +170,7 @@ esp_err_t read_sensor(uint8_t (&data)[2]) {
 - [校验文档](tests/check_docs.py)中的相对链接、章节锚点和 API 参考中的 C、Rust 函数签名。
 - 分别用 Pico SDK 和 ESP-IDF 构建 C++ 示例并检查固件产物。实板接线与收发仍需按[使用指南](docs/usage.md)验证。
 
-顶部的 Actions 徽章链接到工作流定义。首次运行后，可从 `Rust and API docs` 作业摘要复制当前仓库的[动态状态徽章](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge)替换它。
+顶部徽章显示 `main` 分支的实时构建与测试状态。点击徽章可查看[运行记录和失败日志](https://github.com/Lazy-Xi/rp2350b-esp32c5-bsp/actions/workflows/ci.yml)。
 
 ## 许可证
 
