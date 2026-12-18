@@ -1,0 +1,103 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 22,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "default",
+      "displayName": "BSP · Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "BUILD_TESTING": "ON",
+        "RPESP_BUILD_EXAMPLES": "ON",
+        "RPESP_PROFILE": "board",
+        "RPESP_CONFIG_FILE": "",
+        "RPESP_RP_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "debug",
+      "inherits": "default",
+      "displayName": "Host and Pico · Debug",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "RPESP_RP_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "libraries",
+      "inherits": "default",
+      "displayName": "BSP · Libraries only",
+      "binaryDir": "${sourceDir}/build/libraries",
+      "cacheVariables": {
+        "BUILD_TESTING": "OFF",
+        "RPESP_BUILD_EXAMPLES": "OFF",
+        "RPESP_BUILD_RP2350": "ON",
+        "RPESP_BUILD_ESP32C5": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "default",
+      "configurePreset": "default"
+    },
+    {
+      "name": "check",
+      "configurePreset": "default",
+      "targets": ["check"]
+    },
+    {
+      "name": "rp2350",
+      "configurePreset": "default",
+      "targets": ["rp2350"]
+    },
+    {
+      "name": "esp32c5",
+      "configurePreset": "default",
+      "targets": ["esp32c5"]
+    },
+    {
+      "name": "firmware",
+      "configurePreset": "default",
+      "targets": ["firmware"]
+    },
+    {
+      "name": "all",
+      "configurePreset": "default",
+      "targets": ["check", "firmware"]
+    },
+    {
+      "name": "debug",
+      "configurePreset": "debug",
+      "targets": ["check"]
+    },
+    {
+      "name": "libraries",
+      "configurePreset": "libraries"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "default",
+      "configurePreset": "default",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "debug",
+      "configurePreset": "debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

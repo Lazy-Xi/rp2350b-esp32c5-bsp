@@ -1,0 +1,11 @@
+[workspace]
+members = ["rust/rpesp-sys", "rust/rpesp", "examples/rust", "tests"]
+exclude = ["build"]
+resolver = "2"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+
+[profile.dev]
+panic = "abort"

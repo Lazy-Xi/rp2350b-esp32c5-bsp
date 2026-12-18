@@ -1,0 +1,14 @@
+[package]
+name = "rpesp-example"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["staticlib"]
+test = false
+doctest = false
+
+[dependencies]
+rpesp = { path = "../../rust/rpesp" }

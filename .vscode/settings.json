@@ -1,0 +1,41 @@
+{
+    "cmake.sourceDirectory": "${workspaceFolder}",
+    "cmake.useCMakePresets": "always",
+    "cmake.configureOnOpen": true,
+    "cmake.ctest.testExplorerIntegrationEnabled": true,
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "rust-analyzer.linkedProjects": ["./Cargo.toml"],
+    "clangd.arguments": [
+        "--background-index",
+        "--header-insertion=never",
+        "--query-driver=${env:SCOOP}/apps/mingw/current/bin/c++.exe"
+    ],
+    "[cpp]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.rulers": [
+            105
+        ]
+    },
+    "files.associations": {
+        "rpesp.h": "cpp",
+        "*.hpp": "cpp"
+    },
+    "files.exclude": {
+        "**/.cache/clangd": true,
+        "build-before-*": true
+    },
+    "search.exclude": {
+        "build": true,
+        "build-before-*": true,
+        "**/.cache/clangd": true,
+        "examples/c5/managed_components": true
+    },
+    "files.watcherExclude": {
+        "**/build-before-*/**": true,
+        "**/build/**/CMakeFiles/**": true,
+        "**/build/**/esp-idf/**": true,
+        "**/.cache/clangd/**": true
+    }
+}

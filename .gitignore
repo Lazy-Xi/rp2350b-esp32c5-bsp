@@ -1,0 +1,8 @@
+/build/
+/examples/c5/sdkconfig*
+/examples/c5/managed_components/
+/build-before-rename/
+/build-before-bsp/
+/CMakeUserPresets.json
+/.cache/clangd/
+/target/

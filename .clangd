@@ -1,0 +1,54 @@
+# Host tests include the C ABI smoke test and the shared C++ protocol.
+CompileFlags:
+  CompilationDatabase: build
+  Remove: [-Werror]
+---
+If:
+  PathMatch: [rp2350/.*, examples/rp/.*, examples/c/.*]
+CompileFlags:
+  CompilationDatabase: build/rp/clangd
+---
+If:
+  PathMatch: examples/rp/include/rpesp[.]h
+CompileFlags:
+  Add: ['-Dpico_board_cmake_set(x,y)=']
+---
+If:
+  PathMatch: [esp32c5/.*, examples/c5/.*, shared/src/abi\.cpp]
+CompileFlags:
+  CompilationDatabase: build/esp32c5/clangd
+  # GCC-only tuning options in ESP-IDF's RISC-V build.
+  Remove: [-mtune=esp-base, -fno-shrink-wrap, -fstrict-volatile-bitfields, -fno-tree-switch-conversion]
+Diagnostics:
+  Includes:
+    IgnoreHeader: ['freertos/FreeRTOS[.]h']
+---
+If:
+  PathMatch: rp2350/include/rpesp[.]hpp
+Diagnostics:
+  Includes:
+    IgnoreHeader: ['(board|can)[.]hpp']
+---
+If:
+  PathMatch: esp32c5/rp_esp_bsp/include/rpesp[.]hpp
+Diagnostics:
+  Includes:
+    IgnoreHeader: ['(board|can|i2c_device|power)[.]hpp']
+---
+If:
+  PathMatch: [examples/include/project_config\.hpp, tests/include/no_i2c\.hpp]
+CompileFlags:
+  # In a normal build these overrides are included after cfg::Options.
+  Remove: [-DRPESP_CONFIG_FILE=*]
+  Add: [-include, rpesp/config/settings.hpp]
+---
+If:
+  PathMatch: [build/.*, build-before-.*/.*]
+Index:
+  Background: Skip
+---
+If:
+  PathMatch: tests/include/mock/.*[.]h
+CompileFlags:
+  Remove: [-std=*]
+  Add: [-xc++-header, -std=c++23]

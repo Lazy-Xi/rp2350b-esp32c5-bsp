@@ -1,0 +1,19 @@
+[package]
+name = "rpesp-loop"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/abi.rs"
+crate-type = ["staticlib"]
+test = false
+doctest = false
+
+[dependencies]
+rpesp = { path = "../rust/rpesp" }
+
+[[test]]
+name = "crc8"
+path = "src/probe.rs"

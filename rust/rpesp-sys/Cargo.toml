@@ -1,0 +1,6 @@
+[package]
+name = "rpesp-sys"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Raw C ABI bindings for the RP2350B and ESP32-C5 BSP"

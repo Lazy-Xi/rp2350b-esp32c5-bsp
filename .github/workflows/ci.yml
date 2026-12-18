@@ -1,0 +1,97 @@
+name: BSP CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bsp-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host:
+    name: Host tests (${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [board, link, custom]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Configure C, C++ and Rust loopback tests
+        run: >-
+          cmake --preset default -DRPESP_PROFILE=${{ matrix.profile }}
+          -DRPESP_TEST_RUST=ON -DCMAKE_EXE_LINKER_FLAGS=-Wl,--gc-sections
+      - run: cmake --build --preset check --parallel 4
+
+  rust:
+    name: Rust and API docs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Print the repository-specific status badge
+        run: |
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/ci.yml"
+          printf '`[![BSP CI](%s/badge.svg)](%s)`\n' "$url" "$url" >> "$GITHUB_STEP_SUMMARY"
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+      - run: python3 tests/check_docs.py
+      - name: Cross-compile both no_std archives
+        run: |
+          rustup target add thumbv8m.main-none-eabi riscv32imac-unknown-none-elf
+          for target in thumbv8m.main-none-eabi riscv32imac-unknown-none-elf; do
+            cargo build --locked --release -p rpesp-example --target "$target"
+          done
+
+  pico:
+    name: RP2350B firmware
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: raspberrypi/pico-sdk
+          ref: a1438dff1d38bd9c65dbd693f0e5db4b9ae91779 # 2.2.0
+          path: pico-sdk
+          persist-credentials: false
+      - name: Install Arm toolchain and TinyUSB
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib
+          git -C pico-sdk submodule update --init --depth 1 lib/tinyusb
+      - name: Link the Pico SDK example
+        run: |
+          cmake --preset default -DBUILD_TESTING=OFF -DPICO_SDK_PATH="$GITHUB_WORKSPACE/pico-sdk"
+          cmake --build --preset rp2350
+          test -s build/rp/rpesp_rp2350b.bin
+
+  esp:
+    name: ESP32-C5 firmware
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Link the ESP-IDF 6.1 example
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/project" -w /project \
+            espressif/idf:v6.1@sha256:81893c71bb5e570088901f21def8684c25cd2a9020281bd01b843a7655edb18c \
+            bash -ec 'cmake --preset default -DBUILD_TESTING=OFF && cmake --build --preset esp32c5'
+          test -s build/esp32c5/rpesp_esp32c5.bin

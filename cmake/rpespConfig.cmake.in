@@ -1,0 +1,5 @@
+@PACKAGE_INIT@
+set_and_check(RPESP_ROOT "@PACKAGE__sdk_dir@")
+set_and_check(RPESP_IDF_COMPONENT_DIR "${RPESP_ROOT}/esp32c5/rp_esp_bsp")
+include("${RPESP_ROOT}/cmake/targets.cmake")
+check_required_components(rpesp)

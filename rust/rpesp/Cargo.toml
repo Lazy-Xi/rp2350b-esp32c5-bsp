@@ -1,0 +1,9 @@
+[package]
+name = "rpesp"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "no_std RP2350B and ESP32-C5 board interface"
+
+[dependencies]
+rpesp-sys = { path = "../rpesp-sys", version = "1.0.0" }

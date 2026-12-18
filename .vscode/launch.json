@@ -1,0 +1,50 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "主机 · 双端通信回环",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug/tests/loop",
+            "windows": {
+                "program": "${workspaceFolder}/build/debug/tests/loop.exe",
+                "miDebuggerPath": "${env:SCOOP}/apps/mingw/current/bin/gdb.exe"
+            },
+            "cwd": "${workspaceFolder}/build/debug/tests",
+            "MIMode": "gdb",
+            "preLaunchTask": "主机 · 编译调试程序",
+            "stopAtEntry": true,
+            "externalConsole": false
+        },
+        {
+            "name": "主机 · 协议与 CAN",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug/tests/wire",
+            "windows": {
+                "program": "${workspaceFolder}/build/debug/tests/wire.exe",
+                "miDebuggerPath": "${env:SCOOP}/apps/mingw/current/bin/gdb.exe"
+            },
+            "cwd": "${workspaceFolder}/build/debug/tests",
+            "MIMode": "gdb",
+            "preLaunchTask": "主机 · 编译调试程序",
+            "stopAtEntry": true,
+            "externalConsole": false
+        },
+        {
+            "name": "主机 · RP 外设模拟",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug/tests/peripherals",
+            "windows": {
+                "program": "${workspaceFolder}/build/debug/tests/peripherals.exe",
+                "miDebuggerPath": "${env:SCOOP}/apps/mingw/current/bin/gdb.exe"
+            },
+            "cwd": "${workspaceFolder}/build/debug/tests",
+            "MIMode": "gdb",
+            "preLaunchTask": "主机 · 编译调试程序",
+            "stopAtEntry": true,
+            "externalConsole": false
+        }
+    ]
+}
