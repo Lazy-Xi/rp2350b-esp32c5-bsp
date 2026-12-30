@@ -1,0 +1,59 @@
+[package]
+edition      = "2024"
+name         = "rp2350b-esp32c5-bsp"
+rust-version = "1.95"
+version      = "0.1.0"
+
+[lib]
+path = "src/lib.rs"
+test = false
+bench = false
+doctest = false
+
+[dependencies]
+esp-println = { version = '0.18.0', features = ['esp32c5'] }
+esp-hal = { version = "1.2.3", features = ["esp32c5", "unstable"] }
+
+embassy-net = { version = "0.9.1", features = [
+  "auto-icmp-echo-reply",
+  "dhcpv4",
+  "medium-ethernet",
+  "tcp",
+  "udp",
+] }
+embedded-io = "0.7.1"
+embedded-io-async = "0.7.0"
+# for more networking protocol support see https://crates.io/crates/edge-net
+embassy-executor = { version = "0.10.0", features = [] }
+embassy-time = "0.5.2"
+esp-radio = { version = "1.0.0-beta.1", features = [
+  "esp-alloc",
+  "esp32c5",
+  "unstable",
+  "wifi",
+] }
+
+critical-section = "1.2.0"
+static_cell      = "2.1.1"
+
+[dev-dependencies]
+esp-rtos = { version = "0.4.0", features = [
+  "embassy",
+  "esp-alloc",
+  "esp-radio",
+  "esp32c5",
+] }
+esp-bootloader-esp-idf = { version = "0.6.0", features = ["esp32c5"] }
+esp-alloc = { version = "0.11.0", features = ["esp32c5"] }
+
+# For fine tuning these settings, please refer to https://doc.rust-lang.org/cargo/reference/profiles.html
+[profile.dev]
+# The default debug profile is too slow and too big for resource-constrained devices.
+# Always build with some optimizations enabled.
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1     # LLVM can perform better optimizations using a single thread
+debug         = 2     # prefer slower builds but better debugging experience
+lto           = 'fat'
+opt-level     = 's'

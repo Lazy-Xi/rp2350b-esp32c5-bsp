@@ -1,0 +1,7 @@
+# Copy this file to .cargo/esp-config.toml and edit only the local copy.
+# Use a WPA2-Personal network. Credentials are embedded in the firmware.
+# Existing shell environment variables take precedence over these values.
+
+[env]
+WIFI_SSID = "YOUR_WIFI_SSID"
+WIFI_PASSWORD = "YOUR_WIFI_PASSWORD"
