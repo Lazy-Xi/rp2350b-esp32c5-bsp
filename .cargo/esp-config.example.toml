@@ -5,3 +5,6 @@
 [env]
 WIFI_SSID = "YOUR_WIFI_SSID"
 WIFI_PASSWORD = "YOUR_WIFI_PASSWORD"
+# Optional. Without AP_PASSWORD a temporary password is printed on each boot.
+# AP_SSID = "ESP32C5-Power"
+# AP_PASSWORD = "REPLACE_WITH_A_PRIVATE_PASSWORD"

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>12 V 电源监测</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10171c;color:#eef6f9;font:16px system-ui,sans-serif}
+main{width:min(92%,880px);margin:10vh auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(24px,4vw,36px);margin:10px 0}
+small,footer,dt{color:#a7b9c5;font-size:14px}
+small{letter-spacing:2px}
+#state{color:#ffbd73}
+#state.ok{color:#70e3bb}
+#state:before{content:"";display:inline-block;background:currentColor;width:9px;height:9px;border-radius:50%;margin-right:9px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 18px}
+dl div{background:#1b272f;border:1px solid #30434e;border-radius:14px;padding:24px 18px}
+dd{margin:18px 0 0;color:#a7b9c5}
+b{font:500 clamp(26px,4vw,40px) monospace;color:white}
+div:last-child b{color:#70e3bb}
+@media(max-width:740px){main{margin:6vh auto}dl{grid-template-columns:1fr}dl div{display:flex;align-items:center;justify-content:space-between}dd{margin:0}b{font-size:32px}}
+</style>
+<main>
+<small>ESP32-C5 / INA226</small>
+<header><h1>12 V 电源监测</h1><span id="state" role="status">正在连接</span></header>
+<dl>
+<div><dt>电压</dt><dd><b>—</b> V</dd></div>
+<div><dt>电流</dt><dd><b>—</b> A</dd></div>
+<div><dt>功率</dt><dd><b>—</b> W</dd></div>
+</dl>
+<footer><span>每秒刷新</span><span id="time">等待数据</span></footer>
+</main>
+<script>
+const state = document.querySelector('#state')
+const values = document.querySelectorAll('b')
+const labels = {ok:'传感器正常',starting:'正在初始化',probe_error:'传感器无响应',wrong_id:'厂商 ID 不匹配',read_error:'传感器读取失败'}
+async function update(){
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 3000)
+  try {
+    const res = await fetch('/api/power', {signal:controller.signal,cache:'no-store'})
+    if (!res.ok) throw Error()
+    const data = await res.json()
+    const ok = data.status === 'ok'
+    const numbers = [data.voltage_v,data.current_a,data.power_w]
+    if (ok && !numbers.every(Number.isFinite)) throw Error()
+    values.forEach((el,i) => el.textContent = ok ? numbers[i].toFixed([3,4,3][i]) : '—')
+    state.textContent = labels[data.status] || '传感器状态未知'
+    state.className = ok ? 'ok' : ''
+    document.querySelector('#time').textContent = '上次响应 ' + new Date().toLocaleTimeString()
+  } catch {
+    state.className = ''
+    state.textContent = '设备连接中断，正在重试'
+    values.forEach(el => el.textContent = '—')
+  } finally {
+    clearTimeout(timer)
+    setTimeout(update,1000)
+  }
+}
+update()
+</script>
+</html>
